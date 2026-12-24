@@ -1,4 +1,6 @@
-# Cloudflare CLI
+# Cloudflare CLI: DNS, zones, SSL and cache from your terminal
+
+[![Cloudflare CLI: DNS, zones, SSL and cache from your terminal](docs/og-image.png)](https://spacecorps.github.io/Cloudflare-Cli/)
 
 [![CI](https://github.com/SpaceCorps/Cloudflare-Cli/actions/workflows/ci.yml/badge.svg)](https://github.com/SpaceCorps/Cloudflare-Cli/actions/workflows/ci.yml)
 [![Release](https://img.shields.io/github/v/release/SpaceCorps/Cloudflare-Cli?style=flat&color=38bdf8)](https://github.com/SpaceCorps/Cloudflare-Cli/releases)
@@ -7,19 +9,19 @@
 [![Docs](https://img.shields.io/badge/docs-GitHub%20Pages-blue.svg)](https://spacecorps.github.io/Cloudflare-Cli/)
 [![llms.txt](https://img.shields.io/badge/llms.txt-available-purple.svg)](https://spacecorps.github.io/Cloudflare-Cli/llms.txt)
 
-A blazing-fast, standalone native Rust command-line tool and agent interface for the **[Cloudflare](https://www.cloudflare.com) v4 REST API**.
+**Cloudflare CLI** is a command-line tool for the [Cloudflare](https://www.cloudflare.com) v4 REST API. Manage zones and DNS records, import and export BIND zone files, toggle the proxy, check SSL certificates, change zone settings and page rules, and purge the edge cache. It is one native Rust binary, made for people, scripts and AI agents.
 
-Manage zones, DNS records, BIND file migrations, edge proxy toggles, SSL certificates, zone settings, page rules, and edge cache purges directly from your terminal or AI tool-calling workflows.
+[Install](#installation) · [Authentication](#authentication--accounts) · [Commands](#command-reference) · [Documentation](https://spacecorps.github.io/Cloudflare-Cli/) · [AI agent guide](https://spacecorps.github.io/Cloudflare-Cli/llms.txt)
 
 ---
 
 ## Highlights
 
-- **⚡ Sub-Millisecond Cold Starts:** Compiled in Rust Edition 2024 with LTO and zero runtime dependencies (no .NET CLR or Python).
+- ⚡ **Single Native Binary**: Written in Rust, with no .NET, Node.js or Python runtime to install.
 - **🔒 Native Hardware Keystores:** Stores API tokens securely in macOS Keychain, Windows DPAPI, or Linux Secret Service (`secret-tool`). No plaintext token exposure.
 - **📁 Zero-Loss BIND Migrations:** Import and export standard BIND zone files to migrate DNS providers cleanly without relying on Cloudflare's lossy automatic record scan.
-- **🤖 Built for LLMs & AI Agents:** Default readable YAML output, raw JSON with `--json`, structured error envelopes on `stderr`, and built-in `<bin> agent-readme` self-documentation.
-- **🌐 Edge SSL & Cache Control:** Check encryption mode, Universal SSL status, and certificate issuance in one command (`ssl status`), and purge edge caches instantly.
+- **🤖 Built for LLMs & AI Agents:** Default readable YAML output, raw JSON with `--json`, structured error envelopes on `stderr`, and built-in `cloudflare agent-readme` self-documentation.
+- **🌐 Edge SSL & Cache Control:** Check encryption mode, Universal SSL status, and certificate issuance in one command (`ssl status`), and purge edge caches.
 
 ---
 
@@ -233,7 +235,18 @@ Errors are output to `stderr` with a stable error envelope and corresponding exi
 
 ## Lineage & Acknowledgements
 
-This tool is a native Rust port of the original `.NET` global tool `Cloudflare.Console` created by **[Niels Bosma](https://github.com/nielsbosma)**. The Rust port is engineered and maintained by the **SpaceCorps** open-source collective.
+This tool is a native Rust port of the original `.NET` global tool `Cloudflare.Console` created by **[Niels Bosma](https://github.com/nielsbosma)**. The Rust port is engineered and maintained by the **SpaceCorps** team.
+
+## More SpaceCorps tools
+
+| Tool | What it does |
+|:---|:---|
+| [Spaceship CLI](https://github.com/SpaceCorps/Spaceship-Cli) | Domains, DNS and hosting at the Spaceship registrar. |
+| [Loopia CLI](https://github.com/SpaceCorps/Loopia-Cli) | Domains, subdomains, DNS records and billing over Loopia's XML-RPC API. |
+| [Namecheap CLI](https://github.com/SpaceCorps/namecheap-cli) | Domain availability, DNS management and account administration. |
+| [Sliplane CLI](https://github.com/SpaceCorps/Sliplane-Cli) | Deploy and manage services on Sliplane cloud hosting. |
+
+See [all SpaceCorps repositories](https://github.com/SpaceCorps). Built by [SpaceCorps](https://spacecorps.tech), the team behind the [Space3d](https://github.com/SpaceCorps/Space3d) game engine and the space MMO [SpaceCorps 2027](https://play.spacecorps.tech/).
 
 ## License
 
